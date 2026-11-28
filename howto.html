@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to play Packet Run</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .guide { max-width: 980px; padding: 22px 28px 60px; display: grid; gap: 28px; }
+    .guide h2 { font-size: 22px; margin-bottom: 10px; }
+    .guide h3 { font-size: 16px; margin: 14px 0 6px; }
+    .guide p, .guide li { max-width: 75ch; }
+    .guide section > p + p { margin-top: 8px; }
+    .lead { font-size: 18px; }
+    .loop { counter-reset: step; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+    .loop li { counter-increment: step; display: grid; grid-template-columns: 38px 1fr; gap: 12px; align-items: start;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; max-width: none; }
+    .loop li::before { content: counter(step); width: 30px; height: 30px; border-radius: 50%; background: var(--net-right); color: #fff;
+      display: grid; place-items: center; font-weight: 700; }
+    .loop .t { display: block; font-weight: 600; }
+    .demo { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 8px 14px; overflow-x: auto; }
+    .demo svg { display: block; width: 100%; min-width: 720px; height: auto; }
+    table { border-collapse: collapse; width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 14.5px; }
+    th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: var(--surface-2); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    td .sw, td .vi, td .st { vertical-align: middle; }
+    .key { display: inline-flex; gap: 8px; align-items: center; }
+    .tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .track { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+    .track h3 { margin-top: 0; }
+    .track ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+    kbd { font: inherit; font-size: 13px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 0 5px; background: var(--surface); }
+    .st { width: 16px; height: 16px; border-radius: 50%; display: inline-grid; place-items: center; color: #fff; font-size: 10px; font-weight: 700; }
+    .st.pass { background: var(--pass-fill); } .st.fail { background: var(--fail-fill); }
+    .st.na { border: 1.5px dashed var(--na); } .st.root { border: 2px dashed var(--root); }
+    .st.dim { background: var(--line); } .st.chg { width: 8px; height: 8px; background: var(--warn); margin: 0 4px; }
+    .sw { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+    @media (max-width: 900px) { .guide { padding: 18px 14px 40px; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l12 7v12l-12 7-12-7V10z" fill="var(--net-left)"/><path d="M16 3l12 7-12 7-12-7z" fill="var(--net-top)"/><circle cx="16" cy="10" r="3" fill="var(--via-internet)"/></svg>
+      <div>
+        <h1>How to play Packet Run</h1>
+        <p class="sub">A five-minute guide</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <a class="btn btn-go" href="index.html">Open Packet Run</a>
+      <button id="theme" class="btn btn-quiet" type="button" aria-label="Switch light or dark theme">Theme</button>
+    </div>
+  </header>
+
+  <main class="guide">
+    <section>
+      <p class="lead">Every request in Databricks passes a series of checks: name lookup, routes, private endpoints, firewalls, sign-in and permissions. Packet Run lets you watch one request go through them, break things on purpose, and see exactly where it stops.</p>
+      <p>Each <b>path</b> is one kind of request, for example "User → workspace UI". Each <b>scenario</b> is a short story where something on that path is wrong.</p>
+    </section>
+
+    <section>
+      <h2>The loop</h2>
+      <ol class="loop">
+        <li><span><span class="t">Pick a path and a scenario</span>Choose a path from the menu at the top, then a scenario from the buttons under it. "Everything working" starts with every setting healthy, which is good for free play.</span></li>
+        <li><span><span class="t">Read the story</span>The heading and first line say what's going on. The grey text under it explains what this path is about. A yellow note means part of the path still needs checking against the docs.</span></li>
+        <li><span><span class="t">Change settings (optional)</span>The settings on the left are the switches and choices that matter for this path. A changed setting gets an amber dot. Greyed settings depend on another one; the hint under them says which.</span></li>
+        <li><span><span class="t">Predict, then send the packet</span>Choose what you expect: it gets through, or it stops at a particular step. Then press <b>Send the packet</b>. Making a guess first is the point. You learn most from the guesses that turn out wrong.</span></li>
+        <li><span><span class="t">Read the result</span>The panel on the right says where the request stopped, what the real cause was, and the kind of fix. Press <b>Show the fix</b> when you've thought about it yourself. <b>Step by step</b> lists what happened at every step.</span></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Reading the road</h2>
+      <p>Each block on the road is one check, in the order the request meets it. The packet travels left to right.</p>
+      <div class="demo"><svg id="demo" role="img" aria-label="Example trace: a passed step, a stopped step with a barrier, the real cause, a step not on this route, and a step not reached"></svg></div>
+
+      <h3>Block colours: what kind of check</h3>
+      <table>
+        <tr><th>Colour</th><th>Kind of check</th><th>Examples</th></tr>
+        <tr><td><span class="key"><span class="sw" style="background:var(--net-right)"></span>Blue</span></td><td>Network</td><td>DNS lookup, routes, private endpoints, NSGs and firewalls in your network</td></tr>
+        <tr><td><span class="key"><span class="sw" style="background:var(--pol-right)"></span>Amber</span></td><td>Policy</td><td>Public access setting, IP access lists, CBI, gateway rate limits</td></tr>
+        <tr><td><span class="key"><span class="sw" style="background:var(--idn-right)"></span>Violet</span></td><td>Identity and access</td><td>Sign-in, tokens, workspace permissions, Unity Catalog grants</td></tr>
+        <tr><td><span class="key"><span class="sw" style="background:var(--res-right)"></span>Cyan</span></td><td>Destination</td><td>The storage, database or service's own firewall and permissions</td></tr>
+      </table>
+
+      <h3>Marks after a run</h3>
+      <table>
+        <tr><th>Mark</th><th>Meaning</th></tr>
+        <tr><td><span class="key"><span class="st pass">✓</span>Green tick</span></td><td>The step passed.</td></tr>
+        <tr><td><span class="key"><span class="st fail">×</span>Red barrier and "Stopped here"</span></td><td>The request was rejected at this step. This is where the error message comes from.</td></tr>
+        <tr><td><span class="key"><span class="st root"></span>Magenta ring and "Real cause"</span></td><td>The step you actually need to fix, when it isn't the one that stopped the request. Often it passed, but sent the request down the wrong road (for example DNS returning a public address).</td></tr>
+        <tr><td><span class="key"><span class="st na"></span>Dashed outline</span></td><td>Not on this route. The request didn't need this step this time (for example no private endpoint is in use).</td></tr>
+        <tr><td><span class="key"><span class="st dim"></span>Faded block</span></td><td>Not reached, because the request stopped earlier.</td></tr>
+      </table>
+
+      <h3>Badges on the road: what the request travels over</h3>
+      <table id="via-table"><tr><th>Badge</th><th>Meaning</th></tr></table>
+    </section>
+
+    <section>
+      <h2>Reading the result</h2>
+      <table>
+        <tr><th>Line</th><th>What it tells you</th></tr>
+        <tr><td>Heading</td><td>The outcome, for example "Blocked by resource firewall" or "Reachable and authorized".</td></tr>
+        <tr><td>Stopped at</td><td>The step that rejected the request.</td></tr>
+        <tr><td>Real cause</td><td>Shown only when it differs from "Stopped at". Fix this one.</td></tr>
+        <tr><td>Kind of fix</td><td>The area to look in: DNS, routing, private connectivity, firewall rules, grants and so on.</td></tr>
+        <tr><td>Amber notes</td><td>Warnings that don't stop the request but matter, such as "Public path still possible".</td></tr>
+        <tr><td>Your prediction</td><td>Green if you were right. Pink "Close" if you picked the real cause instead of where it stopped. Red if not.</td></tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>Tips</h2>
+      <ul>
+        <li>Change one setting at a time and send the packet again. You'll see exactly which step it moves.</li>
+        <li>Words with a dotted underline are glossary terms. Select one for a short definition.</li>
+        <li>Select any block, or a step in the list on the right, to read what it checks.</li>
+        <li><b>Reset</b> puts the scenario back to how it started.</li>
+        <li><b>Speed</b> at the top: Normal, Fast or Instant. Animation is off if your system asks for reduced motion.</li>
+        <li>Keyboard: <kbd>Tab</kbd> moves through the blocks, <kbd>Enter</kbd> opens one, <kbd>Esc</kbd> closes a glossary popup.</li>
+        <li>Share a scenario with a link, for example <code>index.html?scenario=P05c&amp;run=1</code>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Where to start</h2>
+      <p>Four short tracks. Each step opens the first scenario of that path.</p>
+      <div class="tracks" id="tracks"></div>
+    </section>
+
+    <section>
+      <h2>All paths</h2>
+      <table id="path-table"><tr><th>Path</th><th>What it covers</th><th>Compute</th><th>Scenarios</th></tr></table>
+    </section>
+  </main>
+
+  <script src="icons.js"></script>
+  <script src="data.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    const D = window.DATA, ICONS = window.ICONS, NS = "http://www.w3.org/2000/svg";
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const plain = (t) => String(t).replace(/\[\[([a-z_]+)(?:\|([^\]]+))?\]\]/g, (m, id, l) => l || (D.GLOSSARY[id] || {}).term || id);
+    const iconHtml = (n) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[n] || "") + "</svg>";
+
+    // theme (shared preference with the app)
+    let theme = null;
+    try { theme = localStorage.getItem("pr2_theme"); } catch (e) { /* storage unavailable */ }
+    if (!theme) theme = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", theme);
+    document.getElementById("theme").addEventListener("click", () => {
+      theme = theme === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", theme);
+      try { localStorage.setItem("pr2_theme", theme); } catch (e) { /* storage unavailable */ }
+    });
+
+    // via table
+    document.getElementById("via-table").insertAdjacentHTML("beforeend", Object.keys(D.VIAS).map((v) => {
+      const why = { internet: "The public internet.", private: "A private endpoint (Private Link). Stays off the internet.",
+        backbone: "Microsoft's network between Azure services (service endpoints, serverless to same-region storage).",
+        hybrid: "The private link between Azure and your data centre.", internal: "Inside Databricks itself (Unity Catalog checks, app to warehouse).",
+        vnet: "Your own Azure virtual network and hub." }[v];
+      return '<tr><td><span class="key"><span class="vi ' + v + '">' + iconHtml(D.VIAS[v].icon) + "</span>" + esc(D.VIAS[v].label) + "</span></td><td>" + esc(why) + "</td></tr>";
+    }).join(""));
+
+    // tracks
+    const tracks = [
+      ["Start here", ["P01", "P03", "P04", "P05"]],
+      ["Serverless and data", ["P09", "P06", "P10", "P14"]],
+      ["Tools getting in", ["P02", "P07", "P08", "P12"]],
+      ["Hybrid and sharing", ["P11", "P13", "P15", "P16"]],
+    ];
+    const firstScenario = (pid) => (D.SCENARIOS.find((s) => s.path === pid) || {}).id;
+    document.getElementById("tracks").innerHTML = tracks.map(([name, ids]) =>
+      '<div class="track"><h3>' + esc(name) + "</h3><ol>" + ids.map((id) =>
+        '<li><a href="index.html?scenario=' + esc(firstScenario(id)) + '">' + esc(D.PATHS[id].title) + "</a></li>").join("") + "</ol></div>").join("");
+
+    // all paths
+    const COMPUTE = { classic: "Classic", serverless: "Serverless", both: "Both", none: "None" };
+    document.getElementById("path-table").insertAdjacentHTML("beforeend", D.GROUPS.map((g) =>
+      Object.values(D.PATHS).filter((p) => p.group === g).map((p) => {
+        const n = D.SCENARIOS.filter((s) => s.path === p.id).length;
+        return '<tr><td><a href="index.html?scenario=' + esc(firstScenario(p.id)) + '">' + esc(p.id + " " + p.title) + "</a></td><td>" +
+          esc(plain(p.plain)) + "</td><td>" + COMPUTE[p.compute] + "</td><td>" + n + "</td></tr>";
+      }).join("")).join(""));
+
+    // demo trace (static), drawn with the app's classes so colours follow the theme
+    const svg = document.getElementById("demo");
+    const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+    const y0 = 120, step = 120, xs = [70, 190, 310, 430, 550, 670, 790];
+    svg.setAttribute("viewBox", "0 0 860 230");
+    const road = (x1, x2) => [[x1 + 18, y0 - 24], [x2 + 18, y0 - 24], [x2 - 18, y0 + 24], [x1 - 18, y0 + 24]].map((p) => p.join(",")).join(" ");
+    el("polygon", { class: "road", points: road(10, 850) }, svg);
+    el("polygon", { class: "seg on private", points: road(xs[1], xs[2]) }, svg);
+    el("polygon", { class: "seg on internet", points: road(xs[0], xs[1]) }, svg);
+    el("line", { class: "road-mark", x1: 20, y1: y0, x2: 840, y2: y0 }, svg);
+    function block(x, fam, cls, icon, label, big) {
+      const w = big ? 42 : 34, d = big ? 21 : 17, h = big ? 46 : 30;
+      const g = el("g", { class: "blk " + fam + " " + (cls || "") }, svg);
+      const P = (a) => a.map((p) => p.join(",")).join(" ");
+      el("polygon", { class: "left", points: P([[x - w, y0 - h], [x, y0 - h + d], [x, y0 + d], [x - w, y0]]) }, g);
+      el("polygon", { class: "right", points: P([[x + w, y0 - h], [x, y0 - h + d], [x, y0 + d], [x + w, y0]]) }, g);
+      el("polygon", { class: "top", points: P([[x, y0 - h - d], [x + w, y0 - h], [x, y0 - h + d], [x - w, y0 - h]]) }, g);
+      const ic = el("svg", { x: x - 11, y: y0 - h - 11, width: 22, height: 22, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round", class: "ico" }, g);
+      ic.innerHTML = ICONS[icon];
+      if (cls === "pass" || cls === "fail") {
+        const b = el("g", { class: "beacon" }, g);
+        el("circle", { cx: x + w - 2, cy: y0 - h - d + 1, r: 11 }, b);
+        el("text", { x: x + w - 2, y: y0 - h - d + 5.5, "text-anchor": "middle" }, b).textContent = cls === "pass" ? "✓" : "×";
+      }
+      label.split("\n").forEach((l, i) => { el("text", { class: "label", x: x, y: y0 + 46 + i * 17, "text-anchor": "middle" }, g).textContent = l; });
+    }
+    block(xs[0], "endpoint", "", "user", "Initiator", true);
+    block(xs[1], "network", "pass", "book", "Passed", false);
+    block(xs[2], "network", "na", "lock", "Not on\nthis route", false);
+    block(xs[3], "policy", "fail", "shield", "Stopped\nhere", false);
+    block(xs[4], "identity", "skipped", "badge", "Not\nreached", false);
+    block(xs[5], "resource", "skipped", "wall", "Not\nreached", false);
+    block(xs[6], "endpoint", "", "storage", "Destination", true);
+    // badges
+    [[(xs[0] + xs[1]) / 2, "internet"]].forEach(([x, v]) => {
+      const b = el("g", { class: "via-badge on " + v }, svg);
+      el("circle", { cx: x, cy: y0, r: 14 }, b);
+      const ic = el("svg", { x: x - 8, y: y0 - 8, width: 16, height: 16, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": 2, class: "ico" }, b);
+      ic.innerHTML = ICONS[D.VIAS[v].icon];
+    });
+    // barrier, flags, root ring
+    const xb = xs[3] - 60;
+    const bar = el("g", { class: "barrier" }, svg);
+    el("rect", { class: "post", x: xb + 15, y: y0 - 54, width: 6, height: 32, rx: 2 }, bar);
+    el("line", { class: "arm", x1: xb + 18, y1: y0 - 46, x2: xb - 24, y2: y0 + 14 }, bar);
+    el("line", { class: "stripes", x1: xb + 18, y1: y0 - 46, x2: xb - 24, y2: y0 + 14 }, bar);
+    function flag(x, kind, text) {
+      const w = text.length * 7 + 22, y = y0 - 77;
+      const f = el("g", { class: "flag " + kind }, svg);
+      el("rect", { x: x - w / 2, y: y - 13, width: w, height: 22, rx: 11 }, f);
+      el("text", { x: x, y: y + 2.5, "text-anchor": "middle" }, f).textContent = text;
+    }
+    flag(xs[3], "stop", "Stopped here");
+    el("ellipse", { class: "root-ring", cx: xs[1], cy: y0 + 2, rx: 54, ry: 30 }, svg);
+    flag(xs[1], "root", "Real cause");
+  })();
+  </script>
+</body>
+</html>
