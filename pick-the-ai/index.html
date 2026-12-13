@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pick the AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="paper" aria-hidden="true"></div>
+
+  <!-- Start -->
+  <section class="screen start" id="start">
+    <div class="floaters" aria-hidden="true" id="floaters"></div>
+    <h1 class="mega"><span>Pick</span> <span>the</span> <span>AI</span></h1>
+    <p class="lede">Real problems, ten at a time, from a deck of <b id="cardCount">0</b> cards. For each, pick the kind of AI that fits, then how you'd build it on Databricks. Sometimes the right answer is no AI at all.</p>
+    <ol class="how">
+      <li><b>Read the problem</b>Volume, speed, budget: the chips matter.</li>
+      <li><b>Pick a kind of AI</b>Classic ML, an AI Function, retrieval, an agent…</li>
+      <li><b>Pick the Databricks feature</b>Watch the status badges.</li>
+      <li><b>Flip and learn</b>Best, works, wrong or unsafe, and why.</li>
+    </ol>
+    <div class="modes" id="modes" role="group" aria-label="Mode"></div>
+    <div class="decks" id="decks" role="group" aria-label="Deck"></div>
+    <p class="daily-note" id="dailyNote" hidden></p>
+    <button class="btn btn-big" id="deal" type="button">Deal the cards</button>
+    <p class="fine">Content checked against Databricks docs on <span id="checked"></span>. <a href="../index.html">All games</a> · <a href="../agent-forge/index.html">Agent Forge</a></p>
+  </section>
+
+  <!-- Game -->
+  <section class="screen game" id="game" hidden>
+    <header class="hud">
+      <button class="pill pill-btn" id="home" type="button" aria-label="Back to start">⟵ Start</button>
+      <span class="pill mode-pill" id="modePill">Practice</span>
+      <span class="pill">Card <b id="cardN">1</b>/<span id="cardT">10</span></span>
+      <span class="pill timer" id="timerPill" hidden><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" class="track"/><circle cx="18" cy="18" r="15" class="ring" id="timerRing"/></svg><b id="timerNum">30</b>s</span>
+      <span class="pill streak" id="streakPill"><span class="flame" id="flame" aria-hidden="true"></span>Streak <b id="streak">0</b></span>
+      <span class="pill">Score <b id="score">0</b></span>
+    </header>
+
+    <div class="table">
+      <div class="deck" aria-hidden="true"><div class="deck-card"></div><div class="deck-card"></div><div class="deck-card"></div><span id="deckLeft">9</span></div>
+      <article class="problem" id="problem" aria-live="polite"></article>
+      <div class="tray" aria-label="Your picks">
+        <p class="tray-title">Your picks</p>
+        <div class="tray-slot" id="slot0"><span>Kind of AI</span></div>
+        <div class="tray-slot" id="slot1"><span>Databricks feature</span></div>
+      </div>
+    </div>
+
+    <p class="ribbon" id="ribbon" aria-live="polite">Round 1: What kind of AI fits?</p>
+    <div class="options" id="options" role="group" aria-label="Options"></div>
+
+    <div class="reveal" id="reveal" hidden aria-live="polite"></div>
+  </section>
+
+  <!-- End -->
+  <section class="screen end" id="end" hidden>
+    <h2 class="end-title" id="endTitle">Run complete!</h2>
+    <div class="stars" id="stars" aria-live="polite"></div>
+    <p class="end-score"><b id="finalScore">0</b> points</p>
+    <p class="end-sub" id="endSub"></p>
+    <div class="recap" id="recap"></div>
+    <div class="end-actions">
+      <button class="btn btn-big" id="again" type="button">Play again</button>
+    </div>
+  </section>
+
+  <div class="fx" id="fx" aria-hidden="true"></div>
+
+  <script src="icons.js"></script>
+  <script src="data.js"></script>
+  <script src="cards_a.js"></script>
+  <script src="cards_b.js"></script>
+  <script src="engine.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

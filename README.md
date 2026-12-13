@@ -1,38 +1,31 @@
-# Packet Run (v0.2)
+# Databricks games (site)
 
-An interactive trace of Azure Databricks network paths for junior engineers. Pick a path and a scenario, predict where the request stops, then send the packet. Covers all 16 paths in `../Databricks_Networking_360_Component_Plan.md`, with 70 scenarios, classic and serverless.
+This folder is the website. Its contents map one-to-one onto the GitHub Pages repository root.
 
-## Open
-Double-click `index.html`. No server or build is needed. The IBM Plex Sans font loads from Google Fonts, with a system font as fallback when offline.
+| Path | What it is |
+| ---- | ---------- |
+| `index.html` | The hub. It lists every game from `games.js`. |
+| `games.js` | The game registry: one entry per game. |
+| `packet-run/` | Packet Run, about networking |
+| `pick-the-ai/` | Pick the AI, about choosing the kind of AI and the feature |
+| `agent-forge/` | Agent Forge, about building agents safely |
+| `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
-Deep links: `index.html?scenario=P05c&run=1&speed=0&theme=dark`. Also `?path=P10` and `&predict=stop:P05.g6`.
+## Add a game
+1. Make a folder here with its own `index.html`, for example `my-game/`.
+2. Add one entry to `games.js`.
+3. Link back to the hub from the game with `../index.html`.
+
+Each game is self-contained (plain HTML, CSS and JS, no build step), so it also works when you double-click it.
 
 ## Test
 ```bash
-node --test tests/
+cd packet-run && node --test tests/
+cd pick-the-ai && node --test tests/
+cd agent-forge && node --test tests/
 ```
-Checks every scenario's expected stop and root cause, that every path passes in its default state, and data integrity: control keys, roots, icons, glossary links and references.
 
-## How the data works
-All behaviour lives in `data.js`, so adding a path or scenario is a data change only.
+## Publish
+Copy this folder's contents into the GitHub repository root, commit and push. Pages serves `index.html` as the home page, so Packet Run moves to `/packet-run/`.
 
-| Piece | What it is |
-| ----- | ---------- |
-| Gate | `{ id, type, label, icon, via?, na?, rules, pass }`. Rules are checked in order and the first match wins: `{ if, fail?, note, reason, fix, root?, set? }`. |
-| Condition | `{ key: value }`. Use `"@key"` for a computed flag, an array for "any of", and `{ not: v }` to negate. |
-| `derive` | Computed flags per path, for example `canPrivate`. |
-| `via` | What the road segment into a gate travels over: internet, private, backbone, hybrid, internal or vnet. |
-| Scenario | `{ id, title, brief, state, expect: { stopped_at, root_cause, warnings } }`. |
-
-## Files
-| File | What it holds |
-| ---- | ------------- |
-| `data.js` | Paths, gates, rules, controls, scenarios, glossary and references. The Python build will generate this later. |
-| `engine.js` | Generic, pure rule evaluation: state in, result out. |
-| `ui.js` | Path picker, scenario chips, isometric trace, settings, debrief and glossary. |
-| `icons.js` | Line icons. |
-| `styles.css` | Colours by gate family, light and dark themes. |
-| `tests/engine.test.js` | The data-driven test suite. |
-
-## Accuracy
-Paths whose claims couldn't be fully confirmed in the docs show a "Check before relying on this" note in the app. Claims were checked against Microsoft Learn on 2026-11-28.
+Plans, reviews and screenshots live in `../docs/`, outside the website.

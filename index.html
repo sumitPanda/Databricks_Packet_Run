@@ -3,94 +3,61 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Packet Run: Databricks networking on Azure</title>
+  <title>Databricks games</title>
+  <meta name="description" content="Short browser games for engineers learning Databricks: networking, choosing AI, and building agents safely.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <style>
+    :root { --paper: #eef0ff; --ink: #1b1640; --muted: #5a5680; --white: #fff; --sun: #ffc93c; --violet: #7444e0;
+      --font: "Bricolage Grotesque", system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--paper); background-image: radial-gradient(rgba(27,22,64,.18) 1px, transparent 1px); background-size: 24px 24px; }
+    main { max-width: 1160px; margin: 0 auto; padding: 50px 20px 70px; text-align: center; }
+    h1 { font-size: clamp(54px, 10vw, 120px); letter-spacing: -.05em; line-height: .9; margin: 0; }
+    h1 span { display: inline-block; background: var(--sun); border: 5px solid var(--ink); border-radius: 24px; padding: 0 .12em; box-shadow: 8px 8px 0 var(--ink); transform: rotate(-3deg); }
+    .lede { font-size: 19px; max-width: 60ch; margin: 24px auto 38px; }
+    .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; text-align: left; }
+    .game { position: relative; display: flex; flex-direction: column; background: var(--white); border: 4px solid var(--ink); border-radius: 24px; box-shadow: 8px 8px 0 var(--ink); text-decoration: none; color: var(--ink); overflow: hidden;
+      transition: transform .25s cubic-bezier(.2,1.6,.4,1); animation: dealIn .6s cubic-bezier(.2,1.35,.4,1) both; animation-delay: calc(var(--i) * 90ms); }
+    .game:hover { transform: translateY(-10px) rotate(-1.5deg); }
+    .game:focus-visible { outline: 3px dashed var(--ink); outline-offset: 6px; }
+    @keyframes dealIn { from { transform: translateY(80px) rotate(-12deg) scale(.6); opacity: 0; } }
+    .band { height: 150px; display: grid; place-items: center; border-bottom: 4px solid var(--ink); font-size: 74px; }
+    .flag { position: absolute; top: 14px; right: 14px; background: var(--white); border: 3px solid var(--ink); border-radius: 999px; padding: 0 10px; font-weight: 800; font-size: 13px; transform: rotate(6deg); }
+    .body { padding: 18px 20px 22px; display: grid; gap: 8px; }
+    .theme { display: inline-block; background: var(--ink); color: var(--paper); border-radius: 999px; padding: 1px 12px; font-weight: 800; font-size: 13px; justify-self: start; }
+    .t { font-size: 28px; font-weight: 800; letter-spacing: -.02em; }
+    .tag { font-weight: 700; }
+    .d { color: var(--muted); font-size: 15.5px; }
+    .go { margin-top: 6px; font-weight: 800; }
+    .fine { color: var(--muted); font-size: 14px; margin-top: 36px; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="bar-inner">
-      <div class="brand">
-        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l12 7v12l-12 7-12-7V10z" fill="var(--net-left)"/><path d="M16 3l12 7-12 7-12-7z" fill="var(--net-top)"/><circle cx="16" cy="10" r="3" fill="var(--via-internet)"/></svg>
-        <div>
-          <h1>Packet Run</h1>
-          <p class="sub">Follow one request through Azure Databricks, gate by gate</p>
-        </div>
-      </div>
-      <label class="path-picker">
-        <span class="visually-hidden">Path</span>
-        <select id="path-select" aria-label="Choose a path"></select>
-      </label>
-      <div class="top-actions">
-        <label class="speed">Speed
-          <select id="speed">
-            <option value="1">Normal</option>
-            <option value="2">Fast</option>
-            <option value="0">Instant</option>
-          </select>
-        </label>
-        <a class="btn btn-quiet" href="howto.html">Full guide</a>
-        <button id="theme" class="btn btn-quiet" type="button" aria-label="Switch light or dark theme">Theme</button>
-      </div>
-    </div>
-  </header>
-
-  <nav class="scenario-strip" aria-label="Scenarios">
-    <div id="scenario-list" class="chips"></div>
-  </nav>
-
-  <main class="page">
-    <section class="brief" id="brief" aria-live="polite"></section>
-
-    <section class="howto" aria-labelledby="howto-title">
-      <h2 id="howto-title">How to play</h2>
-      <ol class="howto-steps">
-        <li><b>Read the story</b>Something on this path is broken, or looks suspicious.</li>
-        <li><b>Change settings</b>Flip any of the settings below. Changed ones get an amber dot.</li>
-        <li><b>Predict and send</b>Pick what you expect, then press Send the packet.</li>
-        <li><b>Read the result</b>See where it stopped and what the real cause was.</li>
-      </ol>
-      <p class="howto-more"><a href="howto.html">Read the full guide</a></p>
-    </section>
-
-    <section class="settings" aria-labelledby="settings-title">
-      <h2 id="settings-title">Settings</h2>
-      <div id="control-list" class="control-list"></div>
-    </section>
-
-    <section class="play" aria-labelledby="play-title">
-      <h2 id="play-title">Play</h2>
-      <div class="trace-card">
-        <div class="trace-wrap">
-          <svg id="trace" role="group" aria-label="Path trace: each block is one step; select a block to see what it checks"></svg>
-        </div>
-        <div class="route" id="route" hidden aria-live="polite"></div>
-        <div class="run-bar">
-          <label class="predict">
-            <span>Your prediction</span>
-            <select id="prediction"></select>
-          </label>
-          <button id="send" class="btn btn-go" type="button">Send the packet</button>
-          <button id="reset" class="btn btn-quiet" type="button">Reset</button>
-        </div>
-        <p class="hint-line" id="trace-hint">Click any block to see what it checks.</p>
-        <div class="legend" id="legend" aria-label="Legend"></div>
-      </div>
-      <div class="results">
-        <div class="gate-detail" id="gate-detail" hidden></div>
-        <div class="debrief" id="debrief" hidden aria-live="polite"></div>
-        <div class="idle" id="empty"></div>
-      </div>
-    </section>
+  <main>
+    <h1>Databricks <span>games</span></h1>
+    <p class="lede">Short games for engineers learning Databricks. Each one teaches one idea by letting you break things on purpose and see why.</p>
+    <div class="games" id="games"></div>
+    <p class="fine">Learning tools. Content was checked against Databricks docs on the date each game shows; product names and statuses change, so cards carry dates and status badges.</p>
   </main>
-
-  <div id="popover" class="popover" role="dialog" hidden></div>
-
-  <script src="icons.js"></script>
-  <script src="data.js"></script>
-  <script src="engine.js"></script>
-  <script src="ui.js"></script>
+  <script src="games.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      // Old Packet Run links pointed at the site root (e.g. ?scenario=P05c). Send them on to Packet Run.
+      const q = new URLSearchParams(location.search);
+      if (["scenario", "path", "free", "run"].some((k) => q.has(k))) { location.replace("packet-run/index.html" + location.search); return; }
+      const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const games = (window.GAMES || []).slice().sort((a, b) => (a.order || 99) - (b.order || 99));
+      document.getElementById("games").innerHTML = games.map((g, i) =>
+        '<a class="game" style="--i:' + i + '" href="' + esc(g.path) + '">' +
+        '<div class="band" style="background:' + esc(g.colour) + '" aria-hidden="true">' + esc(g.icon) + "</div>" +
+        (g.status ? '<span class="flag">' + esc(g.status) + "</span>" : "") +
+        '<div class="body"><span class="theme">' + esc(g.theme) + '</span><span class="t">' + esc(g.title) + '</span><span class="tag">' + esc(g.tagline) + "</span>" +
+        '<span class="d">' + esc(g.about) + '</span><span class="go">Play ' + esc(g.title) + " ⟶</span></div></a>").join("");
+    })();
+  </script>
 </body>
 </html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Packet Run: Databricks networking on Azure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="bar-inner">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l12 7v12l-12 7-12-7V10z" fill="var(--net-left)"/><path d="M16 3l12 7-12 7-12-7z" fill="var(--net-top)"/><circle cx="16" cy="10" r="3" fill="var(--via-internet)"/></svg>
+        <div>
+          <h1>Packet Run</h1>
+          <p class="sub">Follow one request through Azure Databricks, gate by gate</p>
+        </div>
+      </div>
+      <label class="path-picker">
+        <span class="visually-hidden">Path</span>
+        <select id="path-select" aria-label="Choose a path"></select>
+      </label>
+      <div class="top-actions">
+        <label class="speed">Speed
+          <select id="speed">
+            <option value="1">Normal</option>
+            <option value="2">Fast</option>
+            <option value="0">Instant</option>
+          </select>
+        </label>
+        <a class="btn btn-quiet" href="howto.html">Full guide</a>
+        <a class="btn btn-quiet" href="../index.html">All games</a>
+        <button id="theme" class="btn btn-quiet" type="button" aria-label="Switch light or dark theme">Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="scenario-strip" aria-label="Scenarios">
+    <div id="scenario-list" class="chips"></div>
+  </nav>
+
+  <main class="page">
+    <section class="brief" id="brief" aria-live="polite"></section>
+
+    <section class="howto" aria-labelledby="howto-title">
+      <h2 id="howto-title">How to play</h2>
+      <ol class="howto-steps">
+        <li><b>Read the story</b>Something on this path is broken, or looks suspicious.</li>
+        <li><b>Change settings</b>Flip any of the settings below. Changed ones get an amber dot.</li>
+        <li><b>Predict and send</b>Pick what you expect, then press Send the packet.</li>
+        <li><b>Read the result</b>See where it stopped and what the real cause was.</li>
+      </ol>
+      <p class="howto-more"><a href="howto.html">Read the full guide</a></p>
+    </section>
+
+    <section class="settings" aria-labelledby="settings-title">
+      <h2 id="settings-title">Settings</h2>
+      <div id="control-list" class="control-list"></div>
+    </section>
+
+    <section class="play" aria-labelledby="play-title">
+      <h2 id="play-title">Play</h2>
+      <div class="trace-card">
+        <div class="trace-wrap">
+          <svg id="trace" role="group" aria-label="Path trace: each block is one step; select a block to see what it checks"></svg>
+        </div>
+        <div class="route" id="route" hidden aria-live="polite"></div>
+        <div class="run-bar">
+          <label class="predict">
+            <span>Your prediction</span>
+            <select id="prediction"></select>
+          </label>
+          <button id="send" class="btn btn-go" type="button">Send the packet</button>
+          <button id="reset" class="btn btn-quiet" type="button">Reset</button>
+        </div>
+        <p class="hint-line" id="trace-hint">Click any block to see what it checks.</p>
+        <div class="legend" id="legend" aria-label="Legend"></div>
+      </div>
+      <div class="results">
+        <div class="gate-detail" id="gate-detail" hidden></div>
+        <div class="debrief" id="debrief" hidden aria-live="polite"></div>
+        <div class="idle" id="empty"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="popover" class="popover" role="dialog" hidden></div>
+
+  <script src="icons.js"></script>
+  <script src="data.js"></script>
+  <script src="engine.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>

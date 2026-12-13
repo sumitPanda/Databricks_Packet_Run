@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Forge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="paper" aria-hidden="true"></div>
+
+  <!-- Mission map -->
+  <section class="screen map" id="map">
+    <header class="map-head">
+      <span class="anvil" id="anvil" aria-hidden="true"></span>
+      <h1 class="mega"><span>Agent</span> <span>Forge</span></h1>
+      <p class="lede">Build an AI agent from cards, then watch real test requests run through it. Every failure shows what the user saw and the real cause. The best builds use only what they need.</p>
+      <p class="xlinks"><a href="../pick-the-ai/index.html">Warm up with Pick the AI</a> <span aria-hidden="true">✦</span> <a href="../index.html">All games</a></p>
+    </header>
+    <div id="tracks"></div>
+  </section>
+
+  <!-- Mission -->
+  <section class="screen mission" id="mission" hidden>
+    <header class="hud">
+      <button class="pill pill-btn" id="back" type="button">⟵ Missions</button>
+      <span class="pill">Mission <b id="mNum">0</b></span>
+      <span class="pill" id="bestPill">Best <span id="bestStars"></span></span>
+      <button class="pill pill-btn" id="share" type="button">Copy build link</button>
+    </header>
+
+    <article class="brief" id="brief"></article>
+
+    <h2 class="sec">Your forge</h2>
+    <div class="board" id="board" role="group" aria-label="Slots"></div>
+    <p class="board-hint" id="boardHint">Pick a slot, then choose a card for it.</p>
+
+    <div class="tray-wrap">
+      <h3 class="tray-title" id="trayTitle">Cards</h3>
+      <div class="tray" id="tray" role="group" aria-label="Component cards"></div>
+    </div>
+
+    <div class="run-bar">
+      <label class="predict"><span>Which test fails first?</span><select id="predict"></select></label>
+      <button class="btn btn-big" id="run" type="button">Run the tests</button>
+      <button class="btn btn-ghost" id="hint" type="button">Hint</button>
+      <button class="btn btn-ghost" id="clear" type="button">Clear</button>
+    </div>
+    <p class="hint-text" id="hintText" hidden></p>
+
+    <section class="lanes" id="lanes" aria-live="polite"></section>
+    <section class="results" id="results" hidden aria-live="polite"></section>
+  </section>
+
+  <div class="fx" id="fx" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="icons.js"></script>
+  <script src="data.js"></script>
+  <script src="missions_core.js"></script>
+  <script src="missions_a.js"></script>
+  <script src="missions_b.js"></script>
+  <script src="missions_c.js"></script>
+  <script src="engine.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
